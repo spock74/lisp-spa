@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>As Regras Secretas das Formas — Uma aula com palitos de fósforo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,700;9..144,900&family=Newsreader:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #f4ead7;
+    --paper-deep: #ebe0c5;
+    --paper-edge: #d8c89e;
+    --ink: #1f1812;
+    --ink-soft: #4a3d31;
+    --ink-mute: #8a7a64;
+    --rule: #c9b89a;
+    --match-wood: #d4a559;
+    --match-wood-shade: #a87f3d;
+    --match-tip: #c1391c;
+    --match-tip-deep: #8e2510;
+    --teal: #2d5d5e;
+    --teal-deep: #1c3f40;
+    --gold: #b8893a;
+    --gold-soft: #e6c982;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    background-image:
+      radial-gradient(ellipse at top left, rgba(184, 137, 58, 0.08), transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(45, 93, 94, 0.06), transparent 50%);
+    color: var(--ink);
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 400;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.09 0 0 0 0 0.07 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.6;
+    z-index: 1;
+    mix-blend-mode: multiply;
+  }
+
+  .page {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 80px 60px 120px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ---------- HEADER / HERO ---------- */
+  .hero {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 60px;
+    margin-bottom: 60px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--ink-mute);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--match-tip);
+  }
+
+  .title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(48px, 8vw, 92px);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--match-tip);
+  }
+
+  .subtitle {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    color: var(--ink-soft);
+    margin-top: 28px;
+    max-width: 580px;
+    line-height: 1.45;
+  }
+
+  .meta-card {
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    padding: 24px 28px;
+    min-width: 260px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--ink-soft);
+  }
+
+  .meta-card .label {
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 10px;
+  }
+
+  .meta-card .value {
+    color: var(--ink);
+    font-weight: 600;
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+  }
+
+  /* ---------- INTRO ---------- */
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 80px;
+    align-items: start;
+  }
+
+  .intro-block h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--match-tip);
+    margin-bottom: 16px;
+  }
+
+  .intro-block p {
+    font-size: 18px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+
+  .intro-block p + p { margin-top: 14px; }
+
+  .pull {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 28px;
+    line-height: 1.35;
+    color: var(--ink);
+    border-left: 2px solid var(--match-tip);
+    padding-left: 24px;
+  }
+
+  /* ---------- PHASE SECTIONS ---------- */
+  .phase {
+    margin: 100px 0;
+    position: relative;
+  }
+
+  .phase-header {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 32px;
+    align-items: baseline;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 24px;
+    margin-bottom: 40px;
+  }
+
+  .phase-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 200;
+    font-size: 92px;
+    line-height: 0.85;
+    color: var(--match-tip);
+    letter-spacing: -0.04em;
+  }
+
+  .phase-title-block {
+    padding-bottom: 8px;
+  }
+
+  .phase-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--ink-mute);
+    margin-bottom: 8px;
+  }
+
+  .phase-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 42px;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .phase-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-mute);
+    text-align: right;
+    line-height: 1.8;
+    padding-bottom: 8px;
+  }
+
+  .phase-meta span {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .phase-body {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .phase-text h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--teal);
+    margin-bottom: 12px;
+    margin-top: 28px;
+  }
+
+  .phase-text h4:first-child { margin-top: 0; }
+
+  .phase-text p {
+    font-size: 17px;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+    line-height: 1.7;
+  }
+
+  .phase-text p strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .script {
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink);
+    border-left: 2px solid var(--gold);
+    padding: 6px 0 6px 20px;
+    margin: 14px 0;
+    background: linear-gradient(90deg, rgba(184, 137, 58, 0.08), transparent);
+  }
+
+  .script::before {
+    content: '“';
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    color: var(--gold);
+    line-height: 0;
+    position: relative;
+    top: 12px;
+    margin-right: 4px;
+  }
+
+  .visual {
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    padding: 28px;
+    position: relative;
+  }
+
+  .visual-cap {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-mute);
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--rule);
+  }
+
+  .hidden-concept {
+    margin-top: 28px;
+    padding: 20px 24px;
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hidden-concept::before {
+    content: 'O QUE ELES ESTÃO REALMENTE DESCOBRINDO';
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--gold-soft);
+    margin-bottom: 8px;
+  }
+
+  .hidden-concept .name {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--paper);
+    margin-bottom: 6px;
+    font-style: italic;
+  }
+
+  .hidden-concept .desc {
+    font-size: 15px;
+    color: rgba(244, 234, 215, 0.78);
+    line-height: 1.6;
+  }
+
+  .combo-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+
+  .combo-table th, .combo-table td {
+    border: 1px solid var(--rule);
+    padding: 10px 6px;
+    text-align: center;
+    background: var(--paper);
+  }
+
+  .combo-table th {
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+    font-size: 12px;
+  }
+
+  .combo-table td.diag {
+    background: var(--gold-soft);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .combo-table td.rot { color: var(--teal); }
+  .combo-table td.flip { color: var(--match-tip); }
+
+  /* ---------- BIG REVEAL ---------- */
+  .reveal {
+    margin: 120px 0;
+    padding: 80px 60px;
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reveal::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(193, 57, 28, 0.18), transparent 70%);
+  }
+
+  .reveal-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 20px;
+  }
+
+  .reveal h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+    max-width: 760px;
+    position: relative;
+  }
+
+  .reveal h2 em {
+    font-style: normal;
+    color: var(--gold-soft);
+  }
+
+  .reveal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 48px;
+    position: relative;
+  }
+
+  .reveal-card {
+    border-top: 1px solid rgba(244, 234, 215, 0.2);
+    padding-top: 20px;
+  }
+
+  .reveal-card .num {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    color: var(--gold-soft);
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  .reveal-card h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: var(--paper);
+  }
+
+  .reveal-card p {
+    font-size: 15px;
+    color: rgba(244, 234, 215, 0.7);
+    line-height: 1.6;
+  }
+
+  /* ---------- EXTENDS ---------- */
+  .extends {
+    margin: 80px 0;
+  }
+
+  .extends h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--match-tip);
+    margin-bottom: 24px;
+  }
+
+  .extends-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .ext-card {
+    border-top: 2px solid var(--ink);
+    padding-top: 18px;
+  }
+
+  .ext-card .shape {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 24px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .ext-card .answer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--match-tip);
+    margin-bottom: 12px;
+  }
+
+  .ext-card p {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+
+  /* ---------- PEDAGOGY NOTE ---------- */
+  .pedagogy {
+    margin: 80px 0 60px;
+    padding: 40px;
+    border: 1px solid var(--rule);
+    background: var(--paper-deep);
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+  }
+
+  .pedagogy h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--teal);
+  }
+
+  .pedagogy p {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .pedagogy p strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* ---------- FOOTER ---------- */
+  .colophon {
+    margin-top: 100px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-mute);
+    line-height: 1.7;
+  }
+
+  .colophon strong {
+    color: var(--ink);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  @media (max-width: 820px) {
+    .page { padding: 40px 24px 80px; }
+    .hero { grid-template-columns: 1fr; }
+    .intro, .phase-body, .reveal-grid, .extends-grid, .pedagogy { grid-template-columns: 1fr; }
+    .phase-header { grid-template-columns: 60px 1fr; }
+    .phase-meta { display: none; }
+    .phase-num { font-size: 64px; }
+    .phase-title { font-size: 32px; }
+    .reveal { padding: 50px 28px; }
+  }
+
+  @media print {
+    body::before { display: none; }
+    .page { padding: 20px; }
+    .reveal { background: var(--paper-deep); color: var(--ink); }
+    .reveal h2, .reveal-card h3, .reveal-card p { color: var(--ink); }
+    .hidden-concept { background: var(--paper-deep); color: var(--ink); border: 2px solid var(--ink); }
+    .hidden-concept::before, .hidden-concept .desc { color: var(--ink-soft); }
+    .hidden-concept .name { color: var(--ink); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Reusable SVG defs for matches -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="match" viewBox="0 0 100 12">
+      <rect x="14" y="3" width="86" height="6" fill="var(--match-wood)" />
+      <rect x="14" y="3" width="86" height="2" fill="var(--match-wood-shade)" opacity="0.5" />
+      <ellipse cx="10" cy="6" rx="10" ry="6" fill="var(--match-tip)" />
+      <ellipse cx="10" cy="5" rx="6" ry="2.5" fill="var(--match-tip-deep)" opacity="0.6" />
+    </symbol>
+
+    <symbol id="triangle" viewBox="0 0 240 220">
+      <use href="#match" x="20" y="174" width="200" height="24" />
+      <use href="#match" x="120" y="0" width="200" height="24" transform="rotate(120 220 186)" />
+      <use href="#match" x="-100" y="0" width="200" height="24" transform="rotate(-120 20 186)" />
+      <circle cx="120" cy="14" r="9" fill="var(--teal)" />
+      <circle cx="120" cy="14" r="9" fill="none" stroke="var(--paper)" stroke-width="2" />
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+
+  <!-- ============================================ -->
+  <!-- HERO -->
+  <!-- ============================================ -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Plano de Aula · Matemática com as Mãos · 12–13 anos</div>
+      <h1 class="title">As Regras<br/>Secretas das <em>Formas</em></h1>
+      <p class="subtitle">Uma aula de descoberta, em 45 minutos, na qual a criança encontra — com as próprias mãos e três palitos de fósforo — uma das estruturas mais belas da matemática. Sem nunca ouvir o nome dela.</p>
+    </div>
+    <div class="meta-card">
+      <div class="label">Duração</div>
+      <div class="value">~45 min</div>
+      <br/>
+      <div class="label">Materiais por criança</div>
+      <div class="value">3 palitos · 1 adesivo · papel</div>
+      <br/>
+      <div class="label">Tamanho do grupo</div>
+      <div class="value">1 a 6</div>
+      <br/>
+      <div class="label">Base pedagógica</div>
+      <div class="value">CRA + Descoberta Construtivista</div>
+    </div>
+  </header>
+
+  <!-- ============================================ -->
+  <!-- INTRO -->
+  <!-- ============================================ -->
+  <section class="intro">
+    <div class="intro-block">
+      <h2>Para o adulto que conduz</h2>
+      <p>Esta aula usa três palitos de fósforo para que uma criança descubra a estrutura que os matemáticos chamam de <em>grupo</em>. Nós nunca usaremos essa palavra com ela. Vamos deixar que ela <em>veja</em>, construa e se surpreenda.</p>
+      <p>O objetivo não é vocabulário. O objetivo é o instante em que a criança diz, sozinha, <em>"espera — todo movimento pode ser desfeito."</em> Esse instante é a matemática.</p>
+    </div>
+    <div class="intro-block">
+      <p class="pull">Matemática é a arte de perceber que duas coisas muito diferentes se comportam do mesmo jeito.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- PHASE 1 — BUILD -->
+  <!-- ============================================ -->
+  <section class="phase">
+    <div class="phase-header">
+      <div class="phase-num">01</div>
+      <div class="phase-title-block">
+        <div class="phase-kicker">Concreto</div>
+        <h2 class="phase-title">Construir o triângulo.</h2>
+      </div>
+      <div class="phase-meta">5 min<span>CONSTRUIR</span></div>
+    </div>
+
+    <div class="phase-body">
+      <div class="phase-text">
+        <h4>O que a criança faz</h4>
+        <p>Coloca três palitos deitados sobre a mesa, formando um triângulo equilátero. As cabeças vermelhas podem apontar para qualquer lado — deixe que ela perceba isso por conta própria.</p>
+        <p>Em seguida, cola um adesivo colorido em <strong>apenas um vértice</strong>. Esse será a <em>âncora</em>. Não dizemos por quê, ainda.</p>
+
+        <h4>O que o adulto diz</h4>
+        <p class="script">Monte um triângulo com esses três palitos. Agora cole o adesivo em um dos cantos. Não me pergunte por quê — só confie. Estamos prestes a fazer uma coisa estranha.</p>
+
+        <h4>Por que o adesivo é essencial</h4>
+        <p>Sem um vértice marcado, qualquer transformação do triângulo "parece igual". O adesivo torna o invisível <strong>visível</strong>. É o truque inteiro da aula.</p>
+      </div>
+
+      <div>
+        <div class="visual">
+          <svg viewBox="0 0 280 240" style="width:100%; height:auto;">
+            <use href="#triangle" x="20" y="10" width="240" height="220" />
+          </svg>
+          <div class="visual-cap">Fig. 1 — Três palitos, uma âncora (ponto azul-petróleo)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- PHASE 2 — DISCOVER MOVES -->
+  <!-- ============================================ -->
+  <section class="phase">
+    <div class="phase-header">
+      <div class="phase-num">02</div>
+      <div class="phase-title-block">
+        <div class="phase-kicker">Concreto · Exploração</div>
+        <h2 class="phase-title">Encontrar todo movimento que esconda a mudança.</h2>
+      </div>
+      <div class="phase-meta">12 min<span>EXPLORAR</span></div>
+    </div>
+
+    <div class="phase-body">
+      <div class="phase-text">
+        <h4>O desafio</h4>
+        <p class="script">Quero que você <em>mude</em> o triângulo, mas de um jeito que — se eu fechasse os olhos por um instante — eu não conseguisse perceber que algo mudou. A forma tem que parecer exatamente igual. A âncora pode mudar de lugar.</p>
+
+        <h4>O que ela vai descobrir</h4>
+        <p>Depois de tentar, ela vai encontrar <strong>seis movimentos</strong>. Deixe que descubra cada um. Não entregue. Quando ela achar um, pergunte: <em>"Tem mais?"</em></p>
+        <p>Os seis movimentos que ela vai encontrar:</p>
+        <p>↺ &nbsp;Três rotações: de 0°, 120°, 240°.<br/>
+        ⇆ &nbsp;Três reflexões: ao longo de cada uma das três linhas que vão de um vértice ao meio do lado oposto.</p>
+
+        <h4>O movimento surpresa</h4>
+        <p>Uma das rotações é "não fazer nada". A maioria das crianças resiste em contar isso como um movimento. <strong>Insista, com calma.</strong> Pergunte: <em>"Se a gente está listando os movimentos que escondem a mudança, por que esse não conta? Ele esconde a mudança perfeitamente."</em></p>
+
+        <h4>Registrando</h4>
+        <p>Em uma folha de papel, ela desenha as seis posições do triângulo, marcando onde a âncora foi parar em cada uma. Dá a cada movimento um nome que ela inventa: <em>"o giro,"</em> <em>"a virada grande,"</em> <em>"o preguiçoso."</em></p>
+      </div>
+
+      <div>
+        <div class="visual">
+          <svg viewBox="0 0 360 280" style="width:100%; height:auto;">
+            <g font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ink-mute)">
+              <g transform="translate(20,20)">
+                <use href="#triangle" width="80" height="74" />
+                <text x="40" y="100" text-anchor="middle">não fazer nada</text>
+              </g>
+              <g transform="translate(140,20)">
+                <use href="#triangle" width="80" height="74" transform="rotate(120 40 50)" />
+                <text x="40" y="100" text-anchor="middle">girar ↺</text>
+              </g>
+              <g transform="translate(260,20)">
+                <use href="#triangle" width="80" height="74" transform="rotate(240 40 50)" />
+                <text x="40" y="100" text-anchor="middle">girar ↺↺</text>
+              </g>
+              <g transform="translate(20,150)">
+                <use href="#triangle" width="80" height="74" transform="scale(-1 1) translate(-80 0)" />
+                <text x="40" y="100" text-anchor="middle">virar ↕</text>
+              </g>
+              <g transform="translate(140,150)">
+                <use href="#triangle" width="80" height="74" transform="rotate(120 40 50) scale(-1 1) translate(-80 0)" />
+                <text x="40" y="100" text-anchor="middle">virar ↕↺</text>
+              </g>
+              <g transform="translate(260,150)">
+                <use href="#triangle" width="80" height="74" transform="rotate(240 40 50) scale(-1 1) translate(-80 0)" />
+                <text x="40" y="100" text-anchor="middle">virar ↕↺↺</text>
+              </g>
+            </g>
+          </svg>
+          <div class="visual-cap">Fig. 2 — As seis posições. Observe onde a âncora vai parar.</div>
+        </div>
+
+        <div class="hidden-concept">
+          <div class="name">O conjunto das simetrias.</div>
+          <div class="desc">Uma coleção finita e fechada de transformações que deixam a forma com a mesma aparência. Incluir "não fazer nada" como um movimento é o primeiro passo silencioso dentro da álgebra.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- PHASE 3 — COMBINE -->
+  <!-- ============================================ -->
+  <section class="phase">
+    <div class="phase-header">
+      <div class="phase-num">03</div>
+      <div class="phase-title-block">
+        <div class="phase-kicker">Representacional</div>
+        <h2 class="phase-title">O que acontece quando você faz dois movimentos seguidos?</h2>
+      </div>
+      <div class="phase-meta">15 min<span>COMBINAR</span></div>
+    </div>
+
+    <div class="phase-body">
+      <div class="phase-text">
+        <h4>A grande pergunta</h4>
+        <p class="script">Se você fizer um movimento, e depois logo em seguida fizer outro — o resultado ainda é um dos nossos seis movimentos? Ou você acabou de inventar um sétimo?</p>
+
+        <h4>Deixe que ela teste</h4>
+        <p>Peça que ela tente: <em>girar e depois virar</em>. <em>Virar e depois virar</em>. <em>Girar e depois girar</em>. A cada vez, comparar o triângulo final com as seis posições já desenhadas no papel.</p>
+        <p><strong>Toda combinação cai em um dos seis.</strong> Sem exceção. Nenhum movimento novo nasce.</p>
+
+        <h4>Três descobertas silenciosas</h4>
+        <p>Conduza a criança a perceber — mas espere ela falar primeiro:</p>
+        <p>① &nbsp;<strong>Combinar dois movimentos sempre dá um movimento da mesma lista de seis.</strong> A lista está completa.</p>
+        <p>② &nbsp;<strong>"Não fazer nada" combinado com qualquer outro devolve esse outro intacto.</strong> É o movimento calmo.</p>
+        <p>③ &nbsp;<strong>Para todo movimento existe outro que o desfaz.</strong> Até as reflexões desfazem a si mesmas.</p>
+
+        <h4>Construir a tabela juntos</h4>
+        <p>Em uma folha grande, monte uma tabela 6×6. Linha = primeiro movimento, coluna = segundo movimento, célula = o movimento em que se chega. A estrutura inteira da aula vive nessa tabela.</p>
+      </div>
+
+      <div>
+        <div class="visual">
+          <table class="combo-table">
+            <thead>
+              <tr><th>·</th><th>e</th><th>r</th><th>r²</th><th>f₁</th><th>f₂</th><th>f₃</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>e</th><td class="diag">e</td><td class="rot">r</td><td class="rot">r²</td><td class="flip">f₁</td><td class="flip">f₂</td><td class="flip">f₃</td></tr>
+              <tr><th>r</th><td class="rot">r</td><td class="rot">r²</td><td class="diag">e</td><td class="flip">f₂</td><td class="flip">f₃</td><td class="flip">f₁</td></tr>
+              <tr><th>r²</th><td class="rot">r²</td><td class="diag">e</td><td class="rot">r</td><td class="flip">f₃</td><td class="flip">f₁</td><td class="flip">f₂</td></tr>
+              <tr><th>f₁</th><td class="flip">f₁</td><td class="flip">f₃</td><td class="flip">f₂</td><td class="diag">e</td><td class="rot">r²</td><td class="rot">r</td></tr>
+              <tr><th>f₂</th><td class="flip">f₂</td><td class="flip">f₁</td><td class="flip">f₃</td><td class="rot">r</td><td class="diag">e</td><td class="rot">r²</td></tr>
+              <tr><th>f₃</th><td class="flip">f₃</td><td class="flip">f₂</td><td class="flip">f₁</td><td class="rot">r²</td><td class="rot">r</td><td class="diag">e</td></tr>
+            </tbody>
+          </table>
+          <div class="visual-cap">Fig. 3 — A tabela das combinações. A diagonal em dourado marca "não fazer nada". Toda linha e toda coluna contém os seis movimentos exatamente uma vez.</div>
+        </div>
+
+        <div class="hidden-concept">
+          <div class="name">Um grupo.</div>
+          <div class="desc">Fechamento (nenhum movimento novo), identidade ("não fazer nada"), inversos (todo movimento pode ser desfeito), associatividade (a ordem de juntar os pares não muda nada). A criança acaba de construir o grupo diedral de ordem 6 — o primeiro grupo não-trivial que a maioria dos matemáticos encontra.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- PHASE 4 — THE BIG REVEAL -->
+  <!-- ============================================ -->
+  <section class="reveal">
+    <div class="reveal-eyebrow">Fase 04 · A Revelação · 8 min</div>
+    <h2>O padrão que você acabou de construir vive na <em>química</em>, nos <em>flocos de neve</em>, na <em>música</em> e dentro do <em>cubo mágico</em>.</h2>
+    <p style="font-family: 'Newsreader', serif; font-style: italic; font-size: 18px; color: rgba(244,234,215,0.78); max-width: 680px; line-height:1.6;">Mostre — não como decoração, mas como prova — que ela esteve fazendo o mesmo tipo de matemática que adultos usam para descrever os objetos mais belos da natureza.</p>
+
+    <div class="reveal-grid">
+      <div class="reveal-card">
+        <div class="num">i.</div>
+        <h3>A molécula de amônia</h3>
+        <p>Três hidrogênios em torno de um nitrogênio. Os químicos descrevem como ela pode ser girada e refletida usando exatamente esses seis movimentos. Mesma tabela.</p>
+      </div>
+      <div class="reveal-card">
+        <div class="num">ii.</div>
+        <h3>O floco de neve</h3>
+        <p>A simetria de seis lados é o motivo de todo floco continuar igual depois de um sexto de volta. A matemática que você acabou de fazer é parte da explicação para a forma dos cristais.</p>
+      </div>
+      <div class="reveal-card">
+        <div class="num">iii.</div>
+        <h3>O cubo mágico</h3>
+        <p>Cada giro é um "movimento". O cubo tem bilhões de posições, mas a regra "todo movimento pode ser desfeito" continua valendo — exatamente como você descobriu com três palitos.</p>
+      </div>
+      <div class="reveal-card">
+        <div class="num">iv.</div>
+        <h3>A música</h3>
+        <p>Compositores transformam melodias por inversão (virar) e transposição (girar). Os cânones-enigma de Bach se apoiam em tabelas como a que você desenhou.</p>
+      </div>
+      <div class="reveal-card">
+        <div class="num">v.</div>
+        <h3>A física de partículas</h3>
+        <p>As partículas conhecidas da natureza se organizam em famílias que obedecem regras como as suas. A matemática tem um nome: simetria. É a língua que a física fala.</p>
+      </div>
+      <div class="reveal-card">
+        <div class="num">vi.</div>
+        <h3>Você</h3>
+        <p>Você passou quarenta minutos com três palitos de fósforo e encontrou uma estrutura que os matemáticos levaram 200 anos para nomear direito. O pensamento que você fez foi o mesmo que o deles.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- PHASE 5 — EXTEND -->
+  <!-- ============================================ -->
+  <section class="extends">
+    <h2>Fase 05 · Estender (tarefa, opcional)</h2>
+    <div class="extends-grid">
+      <div class="ext-card">
+        <div class="shape">Um quadrado</div>
+        <div class="answer">→ 4 palitos · 8 movimentos</div>
+        <p>Monte um quadrado. Quantos movimentos agora deixam a forma igual? (Dica: mais que 6, menos que 12.) Faça uma nova tabela. O "não fazer nada" continua lá?</p>
+      </div>
+      <div class="ext-card">
+        <div class="shape">Uma forma de L</div>
+        <div class="answer">→ 5 palitos · 1 movimento</div>
+        <p>Monte um L. Quantos movimentos preservam a forma agora? Por que tão poucos? O que isso diz sobre a relação entre forma e número-de-movimentos?</p>
+      </div>
+      <div class="ext-card">
+        <div class="shape">Um único palito</div>
+        <div class="answer">→ 1 palito · 4 movimentos</div>
+        <p>Apenas um palito sozinho na mesa. De quantas maneiras dá para movê-lo de modo que pareça o mesmo? Por que esse número não é 1?</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- PEDAGOGY NOTE -->
+  <!-- ============================================ -->
+  <section class="pedagogy">
+    <h2>Uma Nota<br/>Sobre o Método</h2>
+    <div>
+      <p>Esta aula segue a progressão <strong>Concreto → Representacional → Abstrato</strong>, sustentada por uma metanálise de 2013 publicada no <em>Journal of Educational Psychology</em>, com 55 estudos. Materiais manipuláveis superam o ensino apenas simbólico — mas só quando as crianças <em>transformam e articulam</em>, não quando apenas tocam.</p>
+      <p>A estrutura é também <strong>construtivista</strong>, na tradição de Piaget e Bruner: a criança constrói o objeto matemático antes de receber qualquer nome para ele. Nomes dados cedo demais reduzem curiosidade a vocabulário.</p>
+      <p>O movimento pedagógico mais importante desta aula é o <strong>silêncio</strong> depois de uma pergunta. Sustente esse silêncio. Deixe que ela perceba. A matemática está na percepção dela, não na sua explicação.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- COLOPHON -->
+  <!-- ============================================ -->
+  <footer class="colophon">
+    <div>
+      <strong>Fontes selecionadas</strong>
+      Carbonneau, Marley & Selig (2013), <em>Journal of Educational Psychology</em> · Bouck, Satsangi & Park (2018), <em>Remedial and Special Education</em> · Bruner, J. (1966), <em>Toward a Theory of Instruction</em> · Sfard, A. (1991), <em>Educational Studies in Mathematics</em>.
+    </div>
+    <div>
+      <strong>Para o adulto</strong>
+      A estrutura construída na Fase 03 é o grupo diedral D₃ (também chamado de S₃). É o grupo não-abeliano mais simples. A criança não precisa saber disso. Você não precisa contar. Os palitos ensinaram.
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
